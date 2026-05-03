@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}SA Todo — Tasks{% endblock %}
+{% block content %}
+
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+    <form method="POST" action="{{ url_for('add') }}" class="flex gap-0">
+        <input name="text" type="text" placeholder="Task?"
+               class="flex-1 border border-gray-300 rounded-l px-3 py-2">
+        <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-r font-medium">
+            Add
+        </button>
+    </form>
+</div>
+
+{% if total == 0 %}
+<div class="text-center text-gray-400 py-10">
+    <p class="text-lg">No tasks</p>
+</div>
+{% endif %}
+
+{% if pending %}
+<section class="mb-6">
+    <h2 class="text-lg font-semibold mb-3">Pending ({{ pending|length }})</h2>
+    <ul class="bg-white rounded-lg shadow divide-y">
+        {% for t in pending %}
+        <li class="flex items-center justify-between px-4 py-3">
+            <span>{{ t.text }}</span>
+            <div class="flex gap-2">
+                <form method="POST" action="{{ url_for('toggle', task_id=t.id) }}">
+                    <button class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm">
+                        Done
+                    </button>
+                </form>
+                <form method="POST" action="{{ url_for('delete', task_id=t.id) }}">
+                    <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% if done %}
+<section>
+    <h2 class="text-lg font-semibold mb-3 text-gray-500">Completed ({{ done|length }})</h2>
+    <ul class="bg-white rounded-lg shadow divide-y">
+        {% for t in done %}
+        <li class="flex items-center justify-between px-4 py-3">
+            <span class="line-through text-gray-400">{{ t.text }}</span>
+            <div class="flex gap-2">
+                <form method="POST" action="{{ url_for('toggle', task_id=t.id) }}">
+                    <button class="bg-gray-500 hover:bg-gray-600 text-white px-3 py-1 rounded text-sm">
+                        Undo
+                    </button>
+                </form>
+                <form method="POST" action="{{ url_for('delete', task_id=t.id) }}">
+                    <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm">
+                        Delete
+                    </button>
+                </form>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+{% endblock %}

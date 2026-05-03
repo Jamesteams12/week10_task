@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Base template{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-grey-900 min-h-screen">
+    <nav class="bg-blue-600 text-white p-4 shadow">
+        <div class="max-w-4xl mx-auto -flex justify-around">
+            <h1 class="text-3xl font-bold"><u>To Do</u></h1>
+            <p class="text-base text-gray-300 p-4">Built By TJ Fraser - Unicollege week 10</p>
+        </div>
+    </nav>
+    <main class="max-w-4xl mx-auto p-6 shadow">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
